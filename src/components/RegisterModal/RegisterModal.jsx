@@ -1,11 +1,18 @@
 import ModalWithForm from "./../ModalWithForm/ModalWithForm";
 
-function RegisterModal({ isOpen, onOpenModal, onClose, onSubmit }) {
+function RegisterModal({
+  isOpen,
+  isRegistered,
+  onOpenModal,
+  onClose,
+  onSubmit,
+}) {
   return (
     <ModalWithForm
       isOpen={isOpen}
+      isRegistered={isRegistered}
       name="register"
-      title="Sign up"
+      title={isRegistered ? "Registration successfully completed!" : "Sign up"}
       buttonText="Sign up"
       redirectText="Sign in"
       onClose={onClose}

@@ -4,6 +4,7 @@ import "./ModalWithForm.css";
 
 function ModalWithForm({
   isOpen,
+  isRegistered,
   title,
   name,
   buttonText,
@@ -31,24 +32,40 @@ function ModalWithForm({
 
   return (
     <div className={`modal ${isOpen ? "modal_opened" : ""}`}>
-      <div className="modal__container">
+      <div
+        className={`modal__container ${isRegistered ? "model__container_success" : ""}`}
+      >
         <button className="modal__close-btn" type="button" onClick={onClose}>
           <CloseIcon className="modal__close-icon" />
         </button>
-        <h2 className="modal__title">{title}</h2>
-        <form className="modal__form" name={name} onSubmit={onSubmit}>
-          {children}
-          <button className="modal__submit-btn" type="submit">
-            {buttonText}
-          </button>
+        <h2
+          className={`modal__title  ${isRegistered ? "modal__title_success" : ""}`}
+        >
+          {title}
+        </h2>
+        {isRegistered ? (
           <button
-            className="modal__text-btn"
+            className={`modal__text-btn modal__redirect ${isRegistered ? "modal__redirect_success" : ""}`}
             type="button"
             onClick={onRedirect}
           >
-            or <span className="modal__redirect">{redirectText}</span>
+            {redirectText}
           </button>
-        </form>
+        ) : (
+          <form className="modal__form" name={name} onSubmit={onSubmit}>
+            {children}
+            <button className="modal__submit-btn" type="submit">
+              {buttonText}
+            </button>
+            <button
+              className="modal__text-btn"
+              type="button"
+              onClick={onRedirect}
+            >
+              <span className="modal__redirect">{redirectText}</span>
+            </button>
+          </form>
+        )}
       </div>
     </div>
   );
