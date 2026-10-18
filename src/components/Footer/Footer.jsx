@@ -22,7 +22,7 @@ function Footer() {
             href="https://github.com/tcatt71"
             className="footer__social-link"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
           >
             <img src={gitHubIcon} alt="GitHub profile" />
           </a>
@@ -30,7 +30,7 @@ function Footer() {
             href="https://www.linkedin.com/in/troy-coffindaffer-b6a5921b0/"
             className="footer__social-link"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
           >
             <img src={linkedInIcon} alt="LinkedIn profile" />
           </a>
