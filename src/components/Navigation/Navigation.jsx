@@ -1,6 +1,7 @@
 import MenuIcon from "../../images/menu.svg?react";
 import CloseIcon from "../../images/close-icon.svg?react";
 import LogoutIcon from "../../images/logout.svg?react";
+import { NavLink } from "react-router-dom";
 import "./Navigation.css";
 
 function Navigation({
@@ -13,9 +14,9 @@ function Navigation({
 }) {
   return (
     <nav className="navigation">
-      <a href="/" className="navigation__home-link">
+      <NavLink to="/" className="navigation__home-link">
         Home
-      </a>
+      </NavLink>
       {!isLoggedIn ? (
         <button
           type="button"
@@ -28,9 +29,9 @@ function Navigation({
         </button>
       ) : (
         <>
-          <a href="/" className="navigation__saved-articles-link">
+          <NavLink to="/saved-news" className="navigation__saved-articles-link">
             Saved articles
-          </a>
+          </NavLink>
           <button
             className="navigation__logout-btn"
             type="button"

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Navigation from "../Navigation/Navigation";
 import "./Header.css";
 
@@ -13,9 +14,9 @@ function Header({
     <header
       className={`header section-padding ${isMobileMenuOpen ? "header_menu-open" : ""}`}
     >
-      <a href="/" className="header__logo">
+      <Link to="/" className="header__logo">
         NewsExplorer
-      </a>
+      </Link>
       <Navigation
         isMobileMenuOpen={isMobileMenuOpen}
         isModalOpen={isModalOpen}

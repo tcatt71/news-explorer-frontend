@@ -1,8 +1,11 @@
 import { useState } from "react";
+import { Routes, Route } from "react-router-dom";
 
 import Header from "../Header/Header";
 import SearchForm from "../SearchForm/SearchForm";
 import About from "../About/About";
+import SavedNewsHeader from "../SavedNewsHeader/SavedNewsHeader";
+import SavedNewsArticles from "../SavedNewsArticles/SavedNewsArticles";
 import Footer from "../Footer/Footer";
 import DrawerMenu from "../DrawerMenu/DrawerMenu";
 import LoginModal from "../LoginModal/LoginModal";
@@ -56,8 +59,26 @@ function App() {
         onLogout={handleLogout}
       />
       <main>
-        <SearchForm />
-        <About />
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <>
+                <SearchForm />
+                <About />
+              </>
+            }
+          />
+          <Route
+            path="/saved-news"
+            element={
+              <>
+                <SavedNewsHeader />
+                <SavedNewsArticles />
+              </>
+            }
+          />
+        </Routes>
       </main>
       <Footer />
       <DrawerMenu

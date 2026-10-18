@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import gitHubIcon from "../../images/github.svg";
 import linkedInIcon from "../../images/linkedIn.svg";
 import "./Footer.css";
@@ -10,9 +11,9 @@ function Footer() {
       </div>
       <div className="footer__menu">
         <div className="footer__menu-items">
-          <a href="/" className="footer__link">
+          <Link to="/" className="footer__link">
             Home
-          </a>
+          </Link>
           <a href="https://tripleten.com/" className="footer__link">
             TripleTen
           </a>
