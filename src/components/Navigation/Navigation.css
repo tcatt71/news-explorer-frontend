@@ -69,7 +69,15 @@
 }
 
 .header_theme_saved-news .navigation__logout-btn {
+  border-color: var(--border-color-light);
+}
+
+.header_theme_saved-news .navigation__logout-btn:hover {
   border-color: var(--border-color-dark);
+}
+
+.header_theme_saved-news .navigation__logout-icon path {
+  fill: currentColor;
 }
 
 .navigation__menu-button {

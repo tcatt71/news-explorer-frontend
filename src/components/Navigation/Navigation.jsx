@@ -38,7 +38,7 @@ function Navigation({
             onClick={onLogout}
           >
             Username
-            <LogoutIcon />
+            <LogoutIcon className="navigation__logout-icon" />
           </button>
         </>
       )}
