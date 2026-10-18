@@ -14,7 +14,14 @@ function Navigation({
 }) {
   return (
     <nav className="navigation">
-      <NavLink to="/" className="navigation__home-link">
+      <NavLink
+        to="/"
+        className={({ isActive }) =>
+          isActive
+            ? "navigation__home-link navigation__home-link_active"
+            : "navigation__home-link"
+        }
+      >
         Home
       </NavLink>
       {!isLoggedIn ? (
@@ -29,7 +36,14 @@ function Navigation({
         </button>
       ) : (
         <>
-          <NavLink to="/saved-news" className="navigation__saved-articles-link">
+          <NavLink
+            to="/saved-news"
+            className={({ isActive }) =>
+              isActive
+                ? "navigation__saved-articles-link navigation__saved-articles-link_active"
+                : "navigation__saved-articles-link"
+            }
+          >
             Saved articles
           </NavLink>
           <button
