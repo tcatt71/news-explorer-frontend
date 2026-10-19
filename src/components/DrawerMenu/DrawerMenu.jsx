@@ -11,7 +11,7 @@ function DrawerMenu({ isOpen, onClose, onOpenModal }) {
       <nav className="drawer-menu__content section-padding">
         <ul className="drawer-menu__list">
           <li className="drawer-menu__item">
-            <a href="/" className="drawer-menu__link" onClick={onClose}>
+            <a href="/" onClick={onClose}>
               Home
             </a>
           </li>
