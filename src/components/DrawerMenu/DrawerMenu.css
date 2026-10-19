@@ -36,6 +36,12 @@
   flex-direction: column;
 }
 
+.drawer-menu__item {
+  font-weight: 500;
+  line-height: 56px;
+  display: inline-block;
+}
+
 .drawer-menu__item:not(:last-child) {
   margin-bottom: 22px;
 }
@@ -44,12 +50,6 @@
   align-self: center;
   width: 100%;
   max-width: 288px;
-}
-
-.drawer-menu__item {
-  font-weight: 500;
-  line-height: 56px;
-  display: inline-block;
 }
 
 .drawer-menu__sign-in-button {
