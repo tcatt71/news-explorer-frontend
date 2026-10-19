@@ -13,62 +13,64 @@ function Navigation({
   onLogout,
 }) {
   return (
-    <nav className="navigation">
-      <NavLink
-        to="/"
-        className={({ isActive }) =>
-          isActive
-            ? "navigation__home-link navigation__home-link_active"
-            : "navigation__home-link"
-        }
-      >
-        Home
-      </NavLink>
-      {!isLoggedIn ? (
-        <button
-          type="button"
-          className="navigation__sign-in-button"
-          onClick={() => {
-            onOpenModal("login");
-          }}
+    <nav>
+      <ul className="navigation">
+        <NavLink
+          to="/"
+          className={({ isActive }) =>
+            isActive
+              ? "navigation__home-link navigation__home-link_active"
+              : "navigation__home-link"
+          }
         >
-          Sign in
-        </button>
-      ) : (
-        <>
-          <NavLink
-            to="/saved-news"
-            className={({ isActive }) =>
-              isActive
-                ? "navigation__saved-articles-link navigation__saved-articles-link_active"
-                : "navigation__saved-articles-link"
-            }
-          >
-            Saved articles
-          </NavLink>
+          Home
+        </NavLink>
+        {!isLoggedIn ? (
           <button
-            className="navigation__logout-btn"
             type="button"
-            onClick={onLogout}
+            className="navigation__sign-in-button"
+            onClick={() => {
+              onOpenModal("login");
+            }}
           >
-            Username
-            <LogoutIcon className="navigation__logout-icon" />
+            Sign in
           </button>
-        </>
-      )}
-      {!isModalOpen && (
-        <button
-          type="button"
-          className="navigation__menu-button"
-          onClick={onMenuClick}
-        >
-          {isMobileMenuOpen ? (
-            <CloseIcon className="navigation__close-icon" />
-          ) : (
-            <MenuIcon className="navigation__menu-icon" />
-          )}
-        </button>
-      )}
+        ) : (
+          <>
+            <NavLink
+              to="/saved-news"
+              className={({ isActive }) =>
+                isActive
+                  ? "navigation__saved-articles-link navigation__saved-articles-link_active"
+                  : "navigation__saved-articles-link"
+              }
+            >
+              Saved articles
+            </NavLink>
+            <button
+              className="navigation__logout-btn"
+              type="button"
+              onClick={onLogout}
+            >
+              Username
+              <LogoutIcon className="navigation__logout-icon" />
+            </button>
+          </>
+        )}
+        {!isModalOpen && (
+          <button
+            type="button"
+            className="navigation__menu-button"
+            onClick={onMenuClick}
+          >
+            {isMobileMenuOpen ? (
+              <CloseIcon className="navigation__close-icon" />
+            ) : (
+              <MenuIcon className="navigation__menu-icon" />
+            )}
+          </button>
+        )}
+      </ul>
     </nav>
   );
 }
