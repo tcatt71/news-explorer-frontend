@@ -102,6 +102,10 @@
     gap: 19px;
   }
 
+  .navigation__list {
+    gap: 16px;
+  }
+
   .navigation__home-link {
     width: 60px;
     font-size: 16px;
