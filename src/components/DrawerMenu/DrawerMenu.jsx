@@ -1,3 +1,4 @@
+import { NavLink } from "react-router-dom";
 import "./DrawerMenu.css";
 
 function DrawerMenu({ isOpen, onClose, onOpenModal }) {
@@ -11,9 +12,9 @@ function DrawerMenu({ isOpen, onClose, onOpenModal }) {
       <nav className="drawer-menu__content section-padding">
         <ul className="drawer-menu__list">
           <li className="drawer-menu__item">
-            <a href="/" onClick={onClose}>
+            <NavLink href="/" onClick={onClose}>
               Home
-            </a>
+            </NavLink>
           </li>
           <li className="drawer-menu__item">
             <button
