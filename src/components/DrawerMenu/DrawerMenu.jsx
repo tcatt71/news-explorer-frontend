@@ -1,7 +1,7 @@
 import { NavLink } from "react-router-dom";
 import "./DrawerMenu.css";
 
-function DrawerMenu({ isOpen, onClose, onOpenModal }) {
+function DrawerMenu({ isOpen, isLoggedIn, onClose, onOpenModal }) {
   function handleLoginClick(modal) {
     onClose();
     onOpenModal(modal);
@@ -16,6 +16,13 @@ function DrawerMenu({ isOpen, onClose, onOpenModal }) {
               Home
             </NavLink>
           </li>
+          {isLoggedIn && (
+            <li className="drawer-menu__item">
+              <NavLink to="/saved-news" onClick={onClose}>
+                Saved articles
+              </NavLink>
+            </li>
+          )}
           <li className="drawer-menu__item">
             <button
               type="button"

@@ -83,6 +83,7 @@ function App() {
       <Footer />
       <DrawerMenu
         isOpen={isMobileMenuOpen}
+        isLoggedIn={isLoggedIn}
         onClose={handleMenuClose}
         onOpenModal={handleOpenModal}
       />

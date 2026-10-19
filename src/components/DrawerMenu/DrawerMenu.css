@@ -42,8 +42,8 @@
   display: inline-block;
 }
 
-.drawer-menu__item:not(:last-child) {
-  margin-bottom: 22px;
+.drawer-menu__item:nth-child(2) {
+  margin-bottom: 19px;
 }
 
 .drawer-menu__item:last-child {
