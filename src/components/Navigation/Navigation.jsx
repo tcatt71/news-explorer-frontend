@@ -13,8 +13,8 @@ function Navigation({
   onLogout,
 }) {
   return (
-    <nav>
-      <ul className="navigation">
+    <nav className="navigation">
+      <ul className="navigation__list">
         <NavLink
           to="/"
           className={({ isActive }) =>
