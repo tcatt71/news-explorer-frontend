@@ -125,12 +125,20 @@
   }
 }
 
-@media screen and (max-width: 487px) {
+@media screen and (max-width: 653px) {
   .navigation__home-link {
     display: none;
   }
 
   .navigation__sign-in-button {
+    display: none;
+  }
+
+  .navigation__saved-articles-link {
+    display: none;
+  }
+
+  .navigation__logout-btn {
     display: none;
   }
 
