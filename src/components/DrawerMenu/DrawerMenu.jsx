@@ -12,7 +12,7 @@ function DrawerMenu({ isOpen, onClose, onOpenModal }) {
       <nav className="drawer-menu__content section-padding">
         <ul className="drawer-menu__list">
           <li className="drawer-menu__item">
-            <NavLink href="/" onClick={onClose}>
+            <NavLink to="/" onClick={onClose}>
               Home
             </NavLink>
           </li>
