@@ -33,6 +33,10 @@
   margin-right: auto;
 }
 
+.header_menu-open .header__logo {
+  color: var(--text-on-dark);
+}
+
 @media screen and (max-width: 850px) {
   .header {
     height: 66px;
