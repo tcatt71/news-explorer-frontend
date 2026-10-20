@@ -50,12 +50,11 @@
 }
 
 .navigation__sign-in-button {
-  width: 176px;
-  height: 48px;
   background-color: transparent;
   color: inherit;
   font-weight: 500;
   line-height: 24px;
+  padding: 11px 60px;
   border: solid 1px var(--border-color-white);
   border-radius: 24px;
   margin-top: 1px;
@@ -65,13 +64,11 @@
   display: flex;
   align-items: center;
   gap: 19px;
-  height: 48px;
   background-color: transparent;
   color: inherit;
   font-weight: 500;
   line-height: 24px;
-  padding-right: 17px;
-  padding-left: 19px;
+  padding: 11px 17px 11px 19px;
   border: solid 1px var(--border-color-white);
   border-radius: 999px;
   margin-top: 1px;
@@ -118,10 +115,15 @@
 
   .navigation__sign-in-button {
     font-size: 16px;
+    padding: 7px 51px;
   }
 
   .navigation__logout-btn {
     font-size: 16px;
+    padding-top: 7px;
+    padding-right: 13px;
+    padding-bottom: 7px;
+    padding-left: 15px;
   }
 }
 
