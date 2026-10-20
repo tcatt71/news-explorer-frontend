@@ -1,7 +1,8 @@
 import { NavLink } from "react-router-dom";
+import LogoutIcon from "../../images/logout.svg?react";
 import "./DrawerMenu.css";
 
-function DrawerMenu({ isOpen, isLoggedIn, onClose, onOpenModal }) {
+function DrawerMenu({ isOpen, isLoggedIn, onClose, onOpenModal, onLogout }) {
   function handleLoginClick(modal) {
     onClose();
     onOpenModal(modal);
@@ -16,24 +17,37 @@ function DrawerMenu({ isOpen, isLoggedIn, onClose, onOpenModal }) {
               Home
             </NavLink>
           </li>
-          {isLoggedIn && (
+          {isLoggedIn ? (
+            <>
+              <li className="drawer-menu__item">
+                <NavLink to="/saved-news" onClick={onClose}>
+                  Saved articles
+                </NavLink>
+              </li>
+              <li className="drawer-menu__item">
+                <button
+                  className="drawer-menu__logout-btn"
+                  type="button"
+                  onClick={onLogout}
+                >
+                  Username
+                  <LogoutIcon className="drawer-menu__logout-icon" />
+                </button>
+              </li>
+            </>
+          ) : (
             <li className="drawer-menu__item">
-              <NavLink to="/saved-news" onClick={onClose}>
-                Saved articles
-              </NavLink>
+              <button
+                type="button"
+                className="drawer-menu__sign-in-button"
+                onClick={() => {
+                  handleLoginClick("login");
+                }}
+              >
+                Sign in
+              </button>
             </li>
           )}
-          <li className="drawer-menu__item">
-            <button
-              type="button"
-              className="drawer-menu__sign-in-button"
-              onClick={() => {
-                handleLoginClick("login");
-              }}
-            >
-              Sign in
-            </button>
-          </li>
         </ul>
       </nav>
     </div>

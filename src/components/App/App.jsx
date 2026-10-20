@@ -86,6 +86,7 @@ function App() {
         isLoggedIn={isLoggedIn}
         onClose={handleMenuClose}
         onOpenModal={handleOpenModal}
+        onLogout={handleLogout}
       />
       <LoginModal
         isOpen={activeModal === "login"}
