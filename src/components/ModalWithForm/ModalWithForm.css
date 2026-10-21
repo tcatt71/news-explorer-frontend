@@ -24,6 +24,11 @@
   border-radius: var(--border-radius-md);
 }
 
+.model__container_success {
+  top: 279px;
+  padding: 43px 36px 51px;
+}
+
 .modal__close-btn {
   position: absolute;
   top: -46px;
@@ -35,6 +40,10 @@
   font-size: 24px;
   font-weight: 900;
   margin-bottom: 22px;
+}
+
+.modal__title_success {
+  margin-bottom: 14px;
 }
 
 .modal__form {
@@ -97,6 +106,10 @@
 
 .modal__redirect {
   color: var(--text-brand);
+}
+
+.modal__redirect_success {
+  font-size: 18px;
 }
 
 @media screen and (max-width: 534px) {

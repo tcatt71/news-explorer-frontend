@@ -19,6 +19,7 @@ function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(() => {
     return localStorage.getItem("isLoggedIn") === "true";
   });
+  const [isRegistered, setIsRegistered] = useState(false);
 
   const handleMenuToggle = () => {
     setIsMobileMenuOpen((prev) => !prev);
@@ -41,6 +42,11 @@ function App() {
     setActiveModal("");
     setIsLoggedIn(true);
     localStorage.setItem("isLoggedIn", "true");
+  };
+
+  const handleRegisterSubmit = (e) => {
+    e.preventDefault();
+    setIsRegistered(true);
   };
 
   const handleLogout = () => {
@@ -97,10 +103,11 @@ function App() {
       />
       <RegisterModal
         isOpen={activeModal === "register"}
+        isRegistered={isRegistered}
         activeModal={activeModal}
         onOpenModal={handleOpenModal}
         onClose={handleCloseModal}
-        onSubmit={handleSubmit}
+        onSubmit={handleRegisterSubmit}
       />
     </div>
   );
