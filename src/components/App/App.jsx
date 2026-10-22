@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Routes, Route } from "react-router-dom";
 
-import { useModalAndMenu } from "../../hooks/useNavigation";
+import { useModalAndMenu } from "../../hooks/useModalAndMenu";
 
 import Header from "../Header/Header";
 import SearchForm from "../SearchForm/SearchForm";
