@@ -29,7 +29,7 @@ function App() {
   });
   const [isRegistered, setIsRegistered] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleLoginSubmit = (e) => {
     e.preventDefault();
     handleCloseModal();
     setIsLoggedIn(true);
@@ -91,7 +91,7 @@ function App() {
         activeModal={activeModal}
         onOpenModal={handleOpenModal}
         onClose={handleCloseModal}
-        onSubmit={handleSubmit}
+        onSubmit={handleLoginSubmit}
       />
       <RegisterModal
         isOpen={activeModal === "register"}
