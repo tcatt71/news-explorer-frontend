@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Routes, Route } from "react-router-dom";
 
+import { useModalAndMenu } from "../../hooks/useNavigation";
+
 import Header from "../Header/Header";
 import SearchForm from "../SearchForm/SearchForm";
 import About from "../About/About";
@@ -14,32 +16,22 @@ import RegisterModal from "../RegisterModal/RegisterModal";
 import "./App.css";
 
 function App() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeModal, setActiveModal] = useState("");
+  const {
+    isMobileMenuOpen,
+    activeModal,
+    handleMenuToggle,
+    handleMenuClose,
+    handleOpenModal,
+    handleCloseModal,
+  } = useModalAndMenu();
   const [isLoggedIn, setIsLoggedIn] = useState(() => {
     return localStorage.getItem("isLoggedIn") === "true";
   });
   const [isRegistered, setIsRegistered] = useState(false);
 
-  const handleMenuToggle = () => {
-    setIsMobileMenuOpen((prev) => !prev);
-  };
-
-  const handleMenuClose = () => {
-    setIsMobileMenuOpen(false);
-  };
-
-  const handleOpenModal = (modal) => {
-    setActiveModal(modal);
-  };
-
-  const handleCloseModal = () => {
-    setActiveModal("");
-  };
-
   const handleSubmit = (e) => {
     e.preventDefault();
-    setActiveModal("");
+    handleCloseModal();
     setIsLoggedIn(true);
     localStorage.setItem("isLoggedIn", "true");
   };
