@@ -6,6 +6,7 @@ import { useModalAndMenu } from "../../hooks/useModalAndMenu";
 import Header from "../Header/Header";
 import SearchForm from "../SearchForm/SearchForm";
 import About from "../About/About";
+import ProtectedRoute from "../ProtectedRoute/ProtectedRoute";
 import SavedNewsHeader from "../SavedNewsHeader/SavedNewsHeader";
 import SavedNewsArticles from "../SavedNewsArticles/SavedNewsArticles";
 import Footer from "../Footer/Footer";
@@ -67,15 +68,17 @@ function App() {
               </>
             }
           />
-          <Route
-            path="/saved-news"
-            element={
-              <>
-                <SavedNewsHeader />
-                <SavedNewsArticles />
-              </>
-            }
-          />
+          <Route element={<ProtectedRoute isLoggedIn={isLoggedIn} />}>
+            <Route
+              path="/saved-news"
+              element={
+                <>
+                  <SavedNewsHeader />
+                  <SavedNewsArticles />
+                </>
+              }
+            />
+          </Route>
         </Routes>
       </main>
       <Footer />
