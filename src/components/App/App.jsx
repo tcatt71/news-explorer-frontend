@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useNavigate } from "react-router-dom";
 
 import { useModalAndMenu } from "../../hooks/useModalAndMenu";
 
@@ -29,6 +29,7 @@ function App() {
     return localStorage.getItem("isLoggedIn") === "true";
   });
   const [isRegistered, setIsRegistered] = useState(false);
+  const navigate = useNavigate();
 
   const handleLoginSubmit = (e) => {
     e.preventDefault();
@@ -45,6 +46,7 @@ function App() {
   const handleLogout = () => {
     localStorage.setItem("isLoggedIn", "");
     setIsLoggedIn(false);
+    navigate("/");
   };
 
   return (
