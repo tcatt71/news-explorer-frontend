@@ -6,7 +6,7 @@ function LoginModal({ isOpen, onOpenModal, onClose, onSubmit }) {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData({ ...FormData, [name]: value });
+    setFormData({ ...formData, [name]: value });
   };
 
   return (
@@ -27,6 +27,7 @@ function LoginModal({ isOpen, onOpenModal, onClose, onSubmit }) {
         className="modal__input"
         type="email"
         id="login-email"
+        name="email"
         value={formData.email}
         onChange={handleChange}
         autoCapitalize="none"
@@ -41,6 +42,7 @@ function LoginModal({ isOpen, onOpenModal, onClose, onSubmit }) {
         className="modal__input"
         type="password"
         id="login-password"
+        name="password"
         value={formData.password}
         onChange={handleChange}
         placeholder="Enter password"
