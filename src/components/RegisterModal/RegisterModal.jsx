@@ -1,3 +1,4 @@
+import { useState } from "react";
 import ModalWithForm from "./../ModalWithForm/ModalWithForm";
 
 function RegisterModal({
@@ -7,6 +8,17 @@ function RegisterModal({
   onClose,
   onSubmit,
 }) {
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+    username: "",
+  });
+
+  const handleOnChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+  };
+
   return (
     <ModalWithForm
       isOpen={isOpen}
@@ -26,6 +38,9 @@ function RegisterModal({
         className="modal__input"
         type="email"
         id="register-email"
+        name="email"
+        value={formData.email}
+        onChange={handleOnChange}
         autoCapitalize="none"
         autoCorrect="off"
         placeholder="Enter email"
@@ -38,6 +53,9 @@ function RegisterModal({
         className="modal__input"
         type="password"
         id="register-password"
+        name="password"
+        value={formData.password}
+        onChange={handleOnChange}
         placeholder="Enter password"
         required
       ></input>
@@ -48,6 +66,9 @@ function RegisterModal({
         className="modal__input"
         type="text"
         id="register-username"
+        name="username"
+        value={formData.username}
+        onChange={handleOnChange}
         autoCapitalize="none"
         autoCorrect="off"
         placeholder="Enter your username"
