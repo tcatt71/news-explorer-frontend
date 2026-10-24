@@ -1,6 +1,13 @@
+import { useState } from "react";
 import "./SearchForm.css";
 
 function SearchForm() {
+  const [keyword, setKeyword] = useState("");
+
+  const handleChange = (e) => {
+    setKeyword(e.target.value);
+  };
+
   return (
     <section className="search-form">
       <div className="search-form__content">
@@ -15,6 +22,8 @@ function SearchForm() {
           <input
             type="text"
             className="search-form__input"
+            value={keyword}
+            onChange={handleChange}
             placeholder="Enter topic"
             required
           ></input>
