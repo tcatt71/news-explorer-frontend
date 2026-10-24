@@ -1,6 +1,14 @@
+import { useState } from "react";
 import ModalWithForm from "../ModalWithForm/ModalWithForm";
 
 function LoginModal({ isOpen, onOpenModal, onClose, onSubmit }) {
+  const [formData, setFormData] = useState({ email: "", password: "" });
+
+  const handleOnChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...FormData, [name]: value });
+  };
+
   return (
     <ModalWithForm
       isOpen={isOpen}
@@ -19,6 +27,8 @@ function LoginModal({ isOpen, onOpenModal, onClose, onSubmit }) {
         className="modal__input"
         type="email"
         id="login-email"
+        value={formData.email}
+        onChange={handleOnChange}
         autoCapitalize="none"
         autoComplete="off"
         placeholder="Enter email"
@@ -31,6 +41,8 @@ function LoginModal({ isOpen, onOpenModal, onClose, onSubmit }) {
         className="modal__input"
         type="password"
         id="login-password"
+        value={formData.password}
+        onChange={handleOnChange}
         placeholder="Enter password"
         required
       ></input>
