@@ -13,6 +13,7 @@ import Footer from "../Footer/Footer";
 import DrawerMenu from "../DrawerMenu/DrawerMenu";
 import LoginModal from "../LoginModal/LoginModal";
 import RegisterModal from "../RegisterModal/RegisterModal";
+import { NewsApi } from "../../utils/NewsApi";
 
 import "./App.css";
 
@@ -43,6 +44,17 @@ function App() {
     setIsRegistered(true);
   };
 
+  const handleSearchSubmit = async (keyword) => {
+    const newsApi = new NewsApi();
+
+    try {
+      const { articles } = await newsApi.getArticles(keyword);
+      console.log(articles);
+    } catch (error) {
+      console.log("Searched failed:", error);
+    }
+  };
+
   const handleLogout = () => {
     localStorage.setItem("isLoggedIn", "");
     setIsLoggedIn(false);
@@ -65,7 +77,7 @@ function App() {
             path="/"
             element={
               <>
-                <SearchForm />
+                <SearchForm onSearchSubmit={handleSearchSubmit} />
                 <About />
               </>
             }

@@ -1,11 +1,17 @@
 import { useState } from "react";
 import "./SearchForm.css";
 
-function SearchForm() {
+function SearchForm({ onSearchSubmit }) {
   const [keyword, setKeyword] = useState("");
 
   const handleChange = (e) => {
     setKeyword(e.target.value);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSearchSubmit(keyword);
+    setKeyword("");
   };
 
   return (
@@ -18,7 +24,7 @@ function SearchForm() {
             account.
           </p>
         </hgroup>
-        <form className="search-form__form">
+        <form className="search-form__form" onSubmit={handleSubmit}>
           <input
             type="text"
             className="search-form__input"
