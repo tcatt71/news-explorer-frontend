@@ -5,6 +5,7 @@ import { useModalAndMenu } from "../../hooks/useModalAndMenu";
 
 import Header from "../Header/Header";
 import SearchForm from "../SearchForm/SearchForm";
+import Preloader from "../Preloader/Preloader";
 import About from "../About/About";
 import ProtectedRoute from "../ProtectedRoute/ProtectedRoute";
 import SavedNewsHeader from "../SavedNewsHeader/SavedNewsHeader";
@@ -30,6 +31,8 @@ function App() {
     return localStorage.getItem("isLoggedIn") === "true";
   });
   const [isRegistered, setIsRegistered] = useState(false);
+  const [searchResults, setSearchResults] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
   const handleLoginSubmit = (e) => {
@@ -48,10 +51,14 @@ function App() {
     const newsApi = new NewsApi();
 
     try {
+      setIsLoading(true);
       const { articles } = await newsApi.getArticles(keyword);
       console.log(articles);
+      setSearchResults(articles);
     } catch (error) {
       console.log("Searched failed:", error);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -78,6 +85,7 @@ function App() {
             element={
               <>
                 <SearchForm onSearchSubmit={handleSearchSubmit} />
+                {isLoading && <Preloader />}
                 <About />
               </>
             }
