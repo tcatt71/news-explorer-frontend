@@ -1,9 +1,14 @@
 import ToolTip from "../ToolTip/ToolTip";
-// import BookmarkIcon from "../../images/bookmark.svg";
 import BookmarkIcon from "../../images/bookmark.svg?react";
 import "./NewsCard.css";
 
-function NewsCard() {
+function NewsCard({ title, date, description, source, image }) {
+  const formattedDate = new Date(date).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+
   return (
     <a href="/">
       <article className="news-card">
@@ -22,26 +27,14 @@ function NewsCard() {
             <BookmarkIcon className="news-card__bookmark-icon" />
           </button>
         </div>
-        <img
-          src="https://placehold.co/400x272"
-          alt=""
-          className="news-card__image"
-        />
+        <img src={image} alt={title} className="news-card__image" />
         <div className="news-card__content">
-          <time datetime="" className="news-card__date">
-            September 15th, 2026
+          <time dateTime={date} className="news-card__date">
+            {formattedDate}
           </time>
-          <h3 className="news-card__title">
-            Article Title a really very very longggggggggg title it's really too
-            long like for sure for sure for sure
-          </h3>
-          <p className="news-card__text">
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ducimus
-            laudantium deserunt, praesentium quidem cum magnam quo reiciendis ea
-            quam, numquam quasi sunt alias tempore neque sit fugit nobis labore
-            obcaecati?
-          </p>
-          <p className="news-card__source">Source</p>
+          <h3 className="news-card__title">{title}</h3>
+          <p className="news-card__text">{description}</p>
+          <p className="news-card__source">{source}</p>
         </div>
       </article>
     </a>
