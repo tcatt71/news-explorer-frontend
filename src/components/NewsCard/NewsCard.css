@@ -28,6 +28,8 @@
 .news-card__image {
   display: block;
   width: 100%;
+  aspect-ratio: 25/17;
+  object-fit: cover;
 }
 
 .news-card__content {
