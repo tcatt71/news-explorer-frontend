@@ -1,12 +1,28 @@
+import { useState } from "react";
 import NewsCardList from "../NewsCardList/NewsCardList";
 import "./SearchResults.css";
 
 function SearchResults({ searchResults }) {
+  const [visibleCardCount, setVisibleCardCount] = useState(3);
+
+  const hasMoreArticles = visibleCardCount <= searchResults.length;
+  const handleShowMore = () => setVisibleCardCount((prev) => prev + 3);
+
   return (
     <section className="search-results section-padding">
       <h2 className="search-results__title">Search results</h2>
-      <NewsCardList searchResults={searchResults} />
-      <button className="search-results__show-more-button">Show more</button>
+      <NewsCardList
+        searchResults={searchResults}
+        visibleCardCount={visibleCardCount}
+      />
+      {hasMoreArticles && (
+        <button
+          className="search-results__show-more-button"
+          onClick={handleShowMore}
+        >
+          Show more
+        </button>
+      )}
     </section>
   );
 }
