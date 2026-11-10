@@ -6,7 +6,7 @@ import "./SearchResults.css";
 function SearchResults({ searchResults, isLoading }) {
   const [visibleCardCount, setVisibleCardCount] = useState(3);
 
-  const hasMoreArticles = visibleCardCount <= searchResults.length;
+  const hasMoreArticles = visibleCardCount < searchResults.length;
   const handleShowMore = () => setVisibleCardCount((prev) => prev + 3);
 
   return (
