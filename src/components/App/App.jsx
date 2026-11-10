@@ -48,6 +48,7 @@ function App() {
   };
 
   const handleSearchSubmit = async (keyword) => {
+    setSearchResults(null);
     const newsApi = new NewsApi();
 
     try {
