@@ -5,7 +5,6 @@ import { useModalAndMenu } from "../../hooks/useModalAndMenu";
 
 import Header from "../Header/Header";
 import SearchForm from "../SearchForm/SearchForm";
-import Preloader from "../Preloader/Preloader";
 import SearchResults from "../SearchResults/SearchResults";
 import About from "../About/About";
 import ProtectedRoute from "../ProtectedRoute/ProtectedRoute";
@@ -86,9 +85,11 @@ function App() {
             element={
               <>
                 <SearchForm onSearchSubmit={handleSearchSubmit} />
-                {isLoading && <Preloader />}
                 {searchResults && (
-                  <SearchResults searchResults={searchResults} />
+                  <SearchResults
+                    searchResults={searchResults}
+                    isLoading={isLoading}
+                  />
                 )}
                 <About />
               </>

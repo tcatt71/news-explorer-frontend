@@ -1,8 +1,9 @@
 import { useState } from "react";
 import NewsCardList from "../NewsCardList/NewsCardList";
+import Preloader from "../Preloader/Preloader";
 import "./SearchResults.css";
 
-function SearchResults({ searchResults }) {
+function SearchResults({ searchResults, isLoading }) {
   const [visibleCardCount, setVisibleCardCount] = useState(3);
 
   const hasMoreArticles = visibleCardCount <= searchResults.length;
@@ -10,18 +11,24 @@ function SearchResults({ searchResults }) {
 
   return (
     <section className="search-results section-padding">
-      <h2 className="search-results__title">Search results</h2>
-      <NewsCardList
-        searchResults={searchResults}
-        visibleCardCount={visibleCardCount}
-      />
-      {hasMoreArticles && (
-        <button
-          className="search-results__show-more-button"
-          onClick={handleShowMore}
-        >
-          Show more
-        </button>
+      {isLoading ? (
+        <Preloader />
+      ) : (
+        <>
+          <h2 className="search-results__title">Search results</h2>
+          <NewsCardList
+            searchResults={searchResults}
+            visibleCardCount={visibleCardCount}
+          />
+          {hasMoreArticles && (
+            <button
+              className="search-results__show-more-button"
+              onClick={handleShowMore}
+            >
+              Show more
+            </button>
+          )}
+        </>
       )}
     </section>
   );
