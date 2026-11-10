@@ -8,7 +8,7 @@ function SearchResults({ searchResults, isLoading }) {
   const [visibleCardCount, setVisibleCardCount] = useState(3);
 
   const hasMoreArticles = visibleCardCount < searchResults.length;
-  const noArticlesFound = searchResults.length < 1;
+  const hasNoArticles = searchResults.length < 1;
 
   const handleShowMore = () => setVisibleCardCount((prev) => prev + 3);
 
@@ -16,7 +16,7 @@ function SearchResults({ searchResults, isLoading }) {
     <section className="search-results section-padding">
       {isLoading ? (
         <Preloader />
-      ) : noArticlesFound ? (
+      ) : hasNoArticles ? (
         <NothingFound />
       ) : (
         <>
