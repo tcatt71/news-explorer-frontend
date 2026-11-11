@@ -60,7 +60,7 @@
 .news-card__text {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 5;
   overflow: hidden;
   height: 110px;
   font-size: 16px;
