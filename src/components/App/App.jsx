@@ -32,7 +32,9 @@ function App() {
   });
   const [isRegistered, setIsRegistered] = useState(false);
   const [searchResults, setSearchResults] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [searchStatus, setSearchStatus] = useState("idle");
+  const [searchId, setSearchId] = useState(0);
+
   const navigate = useNavigate();
 
   const handleLoginSubmit = (e) => {
@@ -49,17 +51,19 @@ function App() {
 
   const handleSearchSubmit = async (keyword) => {
     setSearchResults(null);
+    setSearchId((prev) => prev + 1);
     const newsApi = new NewsApi();
 
     try {
-      setIsLoading(true);
+      setSearchStatus("loading");
       const { articles } = await newsApi.getArticles(keyword);
-      console.log(articles);
       setSearchResults(articles);
+
+      if (articles.length > 0) setSearchStatus("success");
+      if (articles.length === 0) setSearchStatus("empty");
     } catch (error) {
+      setSearchStatus("error");
       console.log("Searched failed:", error);
-    } finally {
-      setIsLoading(false);
     }
   };
 
@@ -86,10 +90,11 @@ function App() {
             element={
               <>
                 <SearchForm onSearchSubmit={handleSearchSubmit} />
-                {searchResults && (
+                {searchStatus !== "idle" && (
                   <SearchResults
                     searchResults={searchResults}
-                    isLoading={isLoading}
+                    searchStatus={searchStatus}
+                    key={searchId}
                   />
                 )}
                 <About />
