@@ -3,6 +3,7 @@ import "./SearchForm.css";
 
 function SearchForm({ onSearchSubmit }) {
   const [keyword, setKeyword] = useState("");
+  const [hasValidationError, setHasValidationError] = useState(false);
 
   const handleChange = (e) => {
     setKeyword(e.target.value);
@@ -10,8 +11,15 @@ function SearchForm({ onSearchSubmit }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    if (keyword.trim() === "") {
+      setHasValidationError(true);
+      return;
+    }
+
     onSearchSubmit(keyword);
     setKeyword("");
+    setHasValidationError(false);
   };
 
   return (
@@ -31,11 +39,13 @@ function SearchForm({ onSearchSubmit }) {
             value={keyword}
             onChange={handleChange}
             placeholder="Enter topic"
-            required
           ></input>
           <button type="submit" className="search-form__submit-button">
             Search
           </button>
+          {hasValidationError && (
+            <span className="search-form__error">Please enter a keyword</span>
+          )}
         </form>
       </div>
       <div className="search-form__overlay"></div>

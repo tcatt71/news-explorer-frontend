@@ -73,6 +73,12 @@
   background-color: var(--bg-btn-brand-active);
 }
 
+.search-form__error {
+  display: block;
+  font-size: 16px;
+  margin-top: 4px;
+}
+
 @media screen and (max-width: 850px) {
   .search-form {
     padding-top: 104px;
