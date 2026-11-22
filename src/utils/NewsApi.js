@@ -28,8 +28,6 @@ export class NewsApi {
     this._weekPriorDate = past.toLocaleDateString("sv");
     this._currentDate = today.toLocaleDateString("sv");
 
-    console.log(keyword);
-
     try {
       const response = await fetch(
         `${this._baseUrl}?q=${encodeURIComponent(keyword)}&from=${this._weekPriorDate}&to=${this._currentDate}&pageSize=100&apiKey=${this._apiKey}`,
