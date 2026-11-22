@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Routes, Route, useNavigate } from "react-router-dom";
 
 import { useModalAndMenu } from "../../hooks/useModalAndMenu";
@@ -15,6 +15,7 @@ import DrawerMenu from "../DrawerMenu/DrawerMenu";
 import LoginModal from "../LoginModal/LoginModal";
 import RegisterModal from "../RegisterModal/RegisterModal";
 import { NewsApi } from "../../utils/NewsApi";
+import { authorize, checkToken } from "../../utils/auth";
 
 import "./App.css";
 
@@ -27,9 +28,7 @@ function App() {
     handleOpenModal,
     handleCloseModal,
   } = useModalAndMenu();
-  const [isLoggedIn, setIsLoggedIn] = useState(() => {
-    return localStorage.getItem("isLoggedIn") === "true";
-  });
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isRegistered, setIsRegistered] = useState(false);
   const [searchResults, setSearchResults] = useState(null);
   const [searchStatus, setSearchStatus] = useState("idle");
@@ -37,11 +36,33 @@ function App() {
 
   const navigate = useNavigate();
 
-  const handleLoginSubmit = (e) => {
-    e.preventDefault();
-    handleCloseModal();
-    setIsLoggedIn(true);
-    localStorage.setItem("isLoggedIn", "true");
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) return;
+
+    const verifyToken = async () => {
+      try {
+        const response = await checkToken(token);
+        console.log(response);
+        setIsLoggedIn(true);
+      } catch (error) {
+        console.error("Token verification failed: ", error);
+        localStorage.removeItem("token");
+      }
+    };
+    verifyToken();
+  }, []);
+
+  const handleLoginSubmit = async (formData) => {
+    try {
+      const { token } = await authorize(formData.email, formData.password);
+      handleCloseModal();
+      console.log("Login successful!");
+      setIsLoggedIn(true);
+      localStorage.setItem("token", token);
+    } catch (error) {
+      console.error("Login failed:", error);
+    }
   };
 
   const handleRegisterSubmit = (e) => {
@@ -68,7 +89,7 @@ function App() {
   };
 
   const handleLogout = () => {
-    localStorage.setItem("isLoggedIn", "");
+    localStorage.removeItem("token");
     setIsLoggedIn(false);
     navigate("/");
   };

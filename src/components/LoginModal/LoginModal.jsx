@@ -9,6 +9,11 @@ function LoginModal({ isOpen, onOpenModal, onClose, onSubmit }) {
     setFormData({ ...formData, [name]: value });
   };
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSubmit(formData);
+  };
+
   return (
     <ModalWithForm
       isOpen={isOpen}
@@ -18,7 +23,7 @@ function LoginModal({ isOpen, onOpenModal, onClose, onSubmit }) {
       redirectText="Sign up"
       onClose={onClose}
       onRedirect={() => onOpenModal("register")}
-      onSubmit={onSubmit}
+      onSubmit={handleSubmit}
     >
       <label className="modal__label" htmlFor="login-email">
         Email
