@@ -1,11 +1,11 @@
-export const authorize = (email, password) => {
-  return new Promise((res, rej) => {
+export const authorize = () => {
+  return new Promise((res) => {
     res({ token: "a fake token" });
   });
 };
 
-export const checkToken = (token) => {
-  return new Promise((res, rej) => {
+export const checkToken = () => {
+  return new Promise((res) => {
     res({
       data: {
         name: "fake user",
