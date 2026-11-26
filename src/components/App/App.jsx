@@ -33,6 +33,7 @@ function App() {
   const [searchResults, setSearchResults] = useState(null);
   const [searchStatus, setSearchStatus] = useState("idle");
   const [searchId, setSearchId] = useState(0);
+  const [savedArticles] = useState([]);
 
   const navigate = useNavigate();
 
@@ -115,6 +116,7 @@ function App() {
                   <SearchResults
                     searchResults={searchResults}
                     searchStatus={searchStatus}
+                    isLoggedIn={isLoggedIn}
                     key={searchId}
                   />
                 )}
@@ -127,8 +129,11 @@ function App() {
               path="/saved-news"
               element={
                 <>
-                  <SavedNewsHeader />
-                  <SavedNewsArticles />
+                  <SavedNewsHeader savedArticles={savedArticles} />
+                  <SavedNewsArticles
+                    savedArticles={savedArticles}
+                    isLoggedIn={isLoggedIn}
+                  />
                 </>
               }
             />

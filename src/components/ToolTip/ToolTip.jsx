@@ -1,7 +1,7 @@
 import "./ToolTip.css";
 
-function ToolTip() {
-  return <div className="tool-tip">Sign in to save articles</div>;
+function ToolTip({ children }) {
+  return <div className="tool-tip">{children}</div>;
 }
 
 export default ToolTip;

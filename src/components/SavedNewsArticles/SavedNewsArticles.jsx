@@ -1,10 +1,14 @@
 import NewsCardList from "../NewsCardList/NewsCardList";
 import "./SavedNewsArticles.css";
 
-function SavedNewsArticles() {
+function SavedNewsArticles({ savedArticles, isLoggedIn }) {
   return (
     <section className="saved-news-articles section-padding">
-      <NewsCardList />
+      <NewsCardList
+        savedArticles={savedArticles}
+        visibleCardCount={savedArticles.length}
+        isLoggedIn={isLoggedIn}
+      />
     </section>
   );
 }

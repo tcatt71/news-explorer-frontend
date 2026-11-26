@@ -6,7 +6,7 @@ import NothingFound from "../NothingFound/NothingFound";
 
 import "./SearchResults.css";
 
-function SearchResults({ searchResults, searchStatus }) {
+function SearchResults({ searchResults, searchStatus, isLoggedIn }) {
   const [visibleCardCount, setVisibleCardCount] = useState(3);
 
   const hasMoreArticles = visibleCardCount < searchResults?.length;
@@ -29,6 +29,7 @@ function SearchResults({ searchResults, searchStatus }) {
           <NewsCardList
             searchResults={searchResults}
             visibleCardCount={visibleCardCount}
+            isLoggedIn={isLoggedIn}
           />
           {hasMoreArticles && (
             <button

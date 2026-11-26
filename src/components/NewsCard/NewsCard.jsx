@@ -2,28 +2,27 @@ import ToolTip from "../ToolTip/ToolTip";
 import BookmarkIcon from "../../images/bookmark.svg?react";
 import "./NewsCard.css";
 
-function NewsCard({ title, date, description, source, image }) {
+function NewsCard({ title, date, description, source, image, isLoggedIn }) {
   const formattedDate = new Date(date).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
   });
 
+  const handleButtonClick = (e) => {
+    e.preventDefault();
+  };
+
   return (
     <a href="/">
       <article className="news-card">
         <div className="news-card__action-container">
-          <ToolTip />
+          {!isLoggedIn && <ToolTip>Sign in to save articles</ToolTip>}
           <button
             className="news-card__bookmark-button"
             type="button"
-            // onClick={() => alert("Hello")}
+            onClick={handleButtonClick}
           >
-            {/* <img
-              src={bookmarkIcon}
-              className="news-card__bookmark-icon"
-              alt=""
-            /> */}
             <BookmarkIcon className="news-card__bookmark-icon" />
           </button>
         </div>
