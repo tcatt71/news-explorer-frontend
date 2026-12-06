@@ -103,3 +103,9 @@
     padding-bottom: 16px;
   }
 }
+
+@media screen and (max-width: 320px) {
+  .about__author-image {
+    width: 100%;
+  }
+}
