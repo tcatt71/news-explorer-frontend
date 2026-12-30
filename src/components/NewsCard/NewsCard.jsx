@@ -9,23 +9,15 @@ function NewsCard({ title, date, description, source, image, isLoggedIn }) {
     day: "numeric",
   });
 
-  const handleButtonClick = (e) => {
-    e.preventDefault();
-  };
-
   return (
-    <a href="/">
-      <article className="news-card">
-        <div className="news-card__action-container">
-          {!isLoggedIn && <ToolTip>Sign in to save articles</ToolTip>}
-          <button
-            className="news-card__bookmark-button"
-            type="button"
-            onClick={handleButtonClick}
-          >
-            <BookmarkIcon className="news-card__bookmark-icon" />
-          </button>
-        </div>
+    <article className="news-card">
+      <div className="news-card__action-container">
+        {!isLoggedIn && <ToolTip>Sign in to save articles</ToolTip>}
+        <button className="news-card__bookmark-button" type="button">
+          <BookmarkIcon className="news-card__bookmark-icon" />
+        </button>
+      </div>
+      <a href="/">
         <img src={image} alt={title} className="news-card__image" />
         <div className="news-card__content">
           <time dateTime={date} className="news-card__date">
@@ -35,8 +27,8 @@ function NewsCard({ title, date, description, source, image, isLoggedIn }) {
           <p className="news-card__text">{description}</p>
           <p className="news-card__source">{source}</p>
         </div>
-      </article>
-    </a>
+      </a>
+    </article>
   );
 }
 
