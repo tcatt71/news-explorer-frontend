@@ -22,6 +22,7 @@ function NewsCardList({
               description={article.description}
               source={article.source.name}
               image={article.urlToImage}
+              url={article.url}
               isLoggedIn={isLoggedIn}
             />
           ))}

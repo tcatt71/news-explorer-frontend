@@ -2,7 +2,15 @@ import ToolTip from "../ToolTip/ToolTip";
 import BookmarkIcon from "../../images/bookmark.svg?react";
 import "./NewsCard.css";
 
-function NewsCard({ title, date, description, source, image, isLoggedIn }) {
+function NewsCard({
+  title,
+  date,
+  description,
+  source,
+  image,
+  url,
+  isLoggedIn,
+}) {
   const formattedDate = new Date(date).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
@@ -17,7 +25,7 @@ function NewsCard({ title, date, description, source, image, isLoggedIn }) {
           <BookmarkIcon className="news-card__bookmark-icon" />
         </button>
       </div>
-      <a href="/">
+      <a href={url} target="_blank">
         <img src={image} alt={title} className="news-card__image" />
         <div className="news-card__content">
           <time dateTime={date} className="news-card__date">
